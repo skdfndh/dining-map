@@ -80,9 +80,9 @@ const expense = z.object({
   allocation: z.object({
     mode: z.enum(['equal', 'weighted', 'custom', 'fixed_then_equal', 'fixed_then_weighted']),
     includedParticipantIds: z.array(z.string()),
-    weights: z.record(z.number().finite().positive()).optional(),
-    customCents: z.record(z.number().int().nonnegative()).optional(),
-    fixedCents: z.record(z.number().int().nonnegative()).optional(),
+    weights: z.record(z.string(), z.number().finite().positive()).optional(),
+    customCents: z.record(z.string(), z.number().int().nonnegative()).optional(),
+    fixedCents: z.record(z.string(), z.number().int().nonnegative()).optional(),
   }),
   payments: z.array(
     z.object({ participantId: z.string(), amountCents: z.number().int().nonnegative() }),

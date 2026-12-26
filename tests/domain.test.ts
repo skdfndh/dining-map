@@ -32,6 +32,22 @@ describe('event domain', () => {
     });
   });
 
+  it('兼容已保存的费用分摊字典，拒绝无效权重和金额', () => {
+    const event = createSampleEvent();
+    const allocation = event.expenses[0].allocation;
+    allocation.customCents = { p_lin: 0, p_zhou: 58800 };
+    allocation.fixedCents = { p_wang: 125 };
+    expect(parseEvent(JSON.parse(JSON.stringify(event))).expenses[0].allocation).toEqual(allocation);
+    allocation.weights = { p_lin: 0 };
+    expect(() => parseEvent(event)).toThrow();
+    allocation.weights = { p_lin: 0.5 };
+    allocation.customCents.p_lin = -1;
+    expect(() => parseEvent(event)).toThrow();
+    allocation.customCents.p_lin = 0;
+    allocation.fixedCents.p_wang = 1.5;
+    expect(() => parseEvent(event)).toThrow();
+  });
+
   it('round trips a valid event and rejects future versions', () => {
     const event = createSampleEvent();
     expect(parseEvent(JSON.parse(JSON.stringify(event))).id).toBe(event.id);
