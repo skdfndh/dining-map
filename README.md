@@ -4,15 +4,17 @@
 
 一个面向聚餐活动的静态地图模板：组织者在桌面编辑地点、时间、参与人、交通与费用，参与者在手机地图中查看行程、导航、记录个人进度并查看 AA 结算。
 
+[打开聚餐地图](https://skdfndh.github.io/dining-map/) · [组织者操作指南](docs/usage.md) · [导航测试记录](docs/navigation-test-matrix.md)
+
 ## 当前状态
 
 第一版已经实现，可在本地运行、编辑活动数据并构建为 GitHub Pages 静态站点。
 
-- 初始讨论记录：[`design0.md`](./design0.md)
+- 项目沿革见[初始设计](docs/design/design0.md)和[开发记录](docs/history/progress.md)。
 - OpenSpec 变更：[`openspec/changes/build-dining-map`](./openspec/changes/build-dining-map)
 - 实施任务：[`tasks.md`](./openspec/changes/build-dining-map/tasks.md)
 
-## 计划架构
+## 应用结构
 
 - GitHub Pages 纯静态部署
 - Vite + TypeScript 多页面应用
@@ -27,7 +29,7 @@
 git clone https://github.com/skdfndh/dining-map.git
 cd dining-map
 npm install
-copy .env.example .env.local
+cp .env.example .env.local
 npm run dev
 ```
 
