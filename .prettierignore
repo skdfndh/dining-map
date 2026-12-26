@@ -1,6 +1,6 @@
 .codex/
 openspec/
-design0.md
+docs/design/design0.md
 dist/
 node_modules/
 coverage/
